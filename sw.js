@@ -1,5 +1,5 @@
 /* Органическая химия — service worker. Bump VERSION on every release. */
-const VERSION = "v12-reaction-s4-2026-12-08";
+const VERSION = "v13-reaction-s5-2026-12-08";
 const CACHE = "chem-organic-" + VERSION;
 const ASSETS = [
   "./",
