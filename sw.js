@@ -1,5 +1,5 @@
 /* Органическая химия — service worker. Bump VERSION on every release. */
-const VERSION = "v17-practicum-1-2026-12-11";
+const VERSION = "v18-reaction-back-2026-12-11";
 const CACHE = "chem-organic-" + VERSION;
 const ASSETS = [
   "./",
@@ -38,6 +38,12 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== self.location.origin) return;
 
   // Page navigations: serve the cached app shell (works offline), refresh in background.
+  // /practicum/ — отдельная страница (практикум Эльнура), не подменять корнем.
+  if (req.mode === "navigate" && url.pathname.includes("/practicum")) {
+    e.respondWith(fetch(req).catch(() => caches.match(req, { ignoreSearch: true })));
+    return;
+  }
+
   if (req.mode === "navigate") {
     e.respondWith(
       caches.open(CACHE).then((c) =>
